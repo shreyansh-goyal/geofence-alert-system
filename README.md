@@ -91,4 +91,4 @@ Each significant choice is written up as a short ADR in [`docs/adr/`](docs/adr/R
 - Demo video: _add link_
 - Deployed frontend: _add link_
 - Deployed backend: _add link_
-- Docker Hub image: _add link_
+- Docker Hub image: https://hub.docker.com/r/7678488813/geofence-backend (`docker pull 7678488813/geofence-backend:latest`)
