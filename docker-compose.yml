@@ -1,0 +1,54 @@
+# Runs the whole system: database, API and web dashboard.
+#
+#   docker compose up --build
+#
+#   Dashboard  http://localhost:3000
+#   API        http://localhost:8080
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: geofence
+      POSTGRES_PASSWORD: geofence
+      POSTGRES_DB: geofence
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U geofence -d geofence"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: ${BACKEND_IMAGE:-geofence-backend:latest}
+    environment:
+      PORT: "8080"
+      STORE: postgres
+      DATABASE_URL: postgres://geofence:geofence@db:5432/geofence?sslmode=disable
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-*}
+      API_KEY: ${API_KEY:-}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # The browser calls the API directly, so this is the address of the
+        # backend as seen from your machine, not from inside Docker.
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+        VITE_API_KEY: ${API_KEY:-}
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db-data:

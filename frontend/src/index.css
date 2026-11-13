@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Keep the map below the header, panels and toasts. */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+  font-family: inherit;
+}
+
+.map-picking .leaflet-container {
+  cursor: crosshair;
+}
+
+/* Vehicle marker: a dot with the vehicle number next to it. */
+.vehicle-marker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.vehicle-marker .dot {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 9999px;
+  background: #4f46e5;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 0.5);
+}
+
+.vehicle-marker.alerting .dot {
+  background: #dc2626;
+}
+
+.vehicle-marker .label {
+  background: rgb(15 23 42 / 0.85);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.toast {
+  animation: toast-in 0.2s ease-out;
+}
