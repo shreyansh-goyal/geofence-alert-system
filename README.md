@@ -89,6 +89,6 @@ Each significant choice is written up as a short ADR in [`docs/adr/`](docs/adr/R
 ## Submission links
 
 - Demo video: _add link_
-- Deployed frontend: _add link_
+- Deployed frontend: https://geofence-alert-system-green.vercel.app
 - Deployed backend: https://geofence-backend-latest-7leh.onrender.com (health check: `/health`; the free tier sleeps when idle, so the first request can take up to a minute)
 - Docker Hub image: https://hub.docker.com/r/7678488813/geofence-backend (`docker pull 7678488813/geofence-backend:latest`)
